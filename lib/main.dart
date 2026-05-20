@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:loading_modal_button/loading_modal_button.dart';
+import 'package:reports/dropdown/person_view.dart';
 import 'package:reports/product_order/product_view.dart';
 import 'package:reports/services/app_theme.dart';
 import 'package:reports/simple_report/simple_report_view.dart';
@@ -76,6 +77,17 @@ class MyApp extends StatelessWidget {
                       Get.to(()=>ProductView());
                     },
                     buttonChild: Text("Product Order"),
+                    customLoadingWidget: Center(child: CircularProgressIndicator(color: Colors.red,),),
+                  ),
+                  SizedBox(height: 10.h),
+                  LoadingModalButton(
+                    onPressed: ()async{
+                      await Future.delayed(const Duration(seconds: 1));
+                    },
+                    afterAsync: (){
+                      Get.to(()=>PersonView());
+                    },
+                    buttonChild: Text("Dropdown"),
                     customLoadingWidget: Center(child: CircularProgressIndicator(color: Colors.red,),),
                   ),
                 ],
